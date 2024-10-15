@@ -1,5 +1,3 @@
-# Blog/2024-10-15: IFEX Interface translation representation
-
 In later articles, we will investigate the ways we can describe a particular translation from one interface description standard or IDL, to another, and why making that translation easy to understand matters for understanding the IFEX project as a whole.  As a basis for that, let's talk first generally about the reasons for the IFEX project, for anyone who still needs an introduction.
 
 ## Communicating the purpose of the IFEX project
