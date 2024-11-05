@@ -20,7 +20,7 @@ Furthermore, any translation/mapping requires _some_ document to explain semanti
 That type of analysis document is useful, and usually required for human understanding of the problem, but if we can use the same (or very similar) declarative descriptions that both a human and the program can understand, (often known as an "executable specification") then that is even better!
 
 
-# Five levels of maturity for implementing programming language translation tools
+# 5+1 levels of maturity for implementing programming language translation tools
 
 The IFEX project has basically gone through all of these approaches, even if the vision towards the later stages was always there.
 
