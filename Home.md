@@ -5,6 +5,6 @@ Among other things, blog-style articles will be published here.
 
 ## Blog
 
-* 2024-11-05: [The 5+1 Levels of IDL translation approaches](https://github.com/COVESA/ifex/wiki/2024%E2%80%9011%E2%80%9005-The-5-1-Levels-of-IDL-translation-approaches)
+* 2024-11-05: [The 5+1 Levels of IDL translation approaches](https://github.com/COVESA/ifex/wiki/2024%E2%80%9011%E2%80%9005-The-5--Levels-of-IDL-translation-approaches)
 * 2024-10-15: [The purpose and philosophy of the IFEX project](https://github.com/COVESA/ifex/wiki/2024%E2%80%9010%E2%80%9015:-IFEX-Interface-translation-representation/4372f7c7b273c885ad053d3f6150b403f614539d)
 
