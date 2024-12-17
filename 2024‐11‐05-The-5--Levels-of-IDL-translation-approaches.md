@@ -36,13 +36,13 @@ The IFEX project has basically gone through all of these approaches, even if the
 ### Level 2: Model-to-model transformation, read/print support for models, imperative code
 
 - Parsing input like in 1 into one AST for the input, but define another AST for the output.
-- Perform Model-to-model transformation. with explicit, imperative code.
+- Perform Model-to-model transformation with explicit, imperative code.
 - "Print out" the new model
 
 ### Level 3: Declarative description of model translation rules
 
 - Replace explicit imperative code with declarative transformation rules
-- A "table" of translation-rules configures a general model-to-model transformation engine
+- A "table" of translation-rules is sent as "configuration" into a general model-to-model transformation engine
 - The table is expressed using native data types in the programming language = not optimal but reasonably readable.
 - The generic translation code reads the declarative rules for this exact case, and performs them.
 
