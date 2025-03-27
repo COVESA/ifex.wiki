@@ -17,12 +17,21 @@ The protobuf/gRPC language appears simple, and somewhat primitive but the offici
 
 The originally presumed approach was:
 
-1. Find or write a grammar for the protobuf language (BNF/EBNF))
-2. Use a parser generator to create a parser for the grammar and run it on input to interpret and describe its parts.
+1. Use some existing protobuf parser from the protobuf project/ecosystem.
+2. Write code that traverses the internal python representation of the parsed .proto files, and convert this model to the IFEX Core IDL internal model (ifex_ast).
+
+There are standard python libraries provided for protobuf.  However, they seem created to provide an API to produce or consume protobuf messages from Python, and that is actually quite different from the task to parse and "understand" (and traverse/translate) the input IDL itself, not the messages that adhere to the IDL.  One clue is that these libraries expect the original `protoc` compiler to be run on the input IDL first, and then they process a pre-processed intermediate format created by `protoc`.
+
+Trying to traverse the object-model used by these libraries was frankly a complete mess.  It seems likely that these libraries are some sort of automated python-wrappers on top of a C implementation, because within the object model is an endless supply of very "low-level" concepts, like C-style enumerations with explicit integer values, and an internal representation that seems very over-complicated for a high-level language like Python.  For example, the model included multiple collections referring to the same objects, and pointers/references between objects, and back to their parents, etc.   This might be necessary in a low-level C implementation, but not for our python-based abstraction level.  In the end, I found no documentation on the internals of these libraries, and it was close to impossible to reverse-engineer them in order to understand how to use the parsed information.
+
+The revised approach was therefore:
+
+1. Find or write a separate grammar for the protobuf language (BNF/EBNF))
+2. Use a parser generator to create a parser for the grammar to create a _new_ parser for the .proto IDL files.
 3. Traverse the abstract syntax tree provided by the parser and produce the necessary output (e.g. create an IFEX Core IDL AST from it)
 4. Continue with IFEX AST (for example print it out as YAML/IDL, or transform to another format)
 
-After analyzing the complexity, as well as the results of Lark, the approach was modified a bit.  Especially step 3 can be seen to be done in two stages - traversing and interpreting the input stream, and creating a proper Protobuf AST from it.
+After analyzing the complexity, as well as the results of Lark, the approach was modified a bit further.  Especially step 3 can be seen to be done in two stages - traversing and interpreting the input stream, and creating a nicely abstracted Protobuf AST from it.
 
 [Lark](https://github.com/lark-parser/lark) is more than a Lexer that produces only a stream of tokens -- it is a Parser that produces a Tree-like structure that reflects the "objects" that have been identified according to the grammar.  However, the output is at first only slightly more useful than a stream of tokens since it is quite a low-level representation.  There are only two major node types: Tree, and Token.  It includes a lot of details that directly reflect the (many) grammar rules (and, depending on how the grammar is written, sometimes details missing).  The situation can be improved by tweaking the grammar to identify objects and information we actually want to keep, and which information should be thrown away.  The Lark documentation suggests how to process/modify the tree to improve it.  Despite that, the output does not quite present the results in the fully abstracted and easy-to-use Abstract Syntax Tree (AST) representation that we would prefer.
 
